@@ -10,12 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #08080c;
-  --bg-alt: #0f0f16;
-  --text: #f5f5f7;
-  --muted: #9a9aa8;
-  --accent1: #7c5cff;
-  --accent2: #38bdf8;
+  --bg: #0c0c0a;
+  --bg-alt: #17160f;
+  --text: #f3f1ea;
+  --muted: #96928a;
+  --accent: #c8a052;
+  --accent-soft: rgba(200,160,82,0.14);
+  --accent-hover: #d8b768;
   --border: rgba(255,255,255,0.08);
 }
 * { box-sizing: border-box; }
@@ -30,20 +31,8 @@ body {
 .bg-grid {
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 0);
   background-size: 32px 32px;
-  z-index: 0;
-  pointer-events: none;
-}
-.glow {
-  position: fixed;
-  top: -200px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 900px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(124,92,255,0.35), transparent 60%);
-  filter: blur(60px);
   z-index: 0;
   pointer-events: none;
 }
@@ -69,10 +58,10 @@ nav {
   letter-spacing: -0.02em;
 }
 .logo-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 .pill-btn {
   display: inline-flex;
@@ -80,17 +69,17 @@ nav {
   gap: 8px;
   padding: 10px 20px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--accent1), var(--accent2));
-  color: #08080c;
+  background: var(--accent);
+  color: #16130a;
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
-  box-shadow: 0 8px 30px rgba(124,92,255,0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 .pill-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(124,92,255,0.5);
+  background: var(--accent-hover);
 }
 header.hero {
   text-align: center;
@@ -112,18 +101,16 @@ header.hero {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent2);
+  background: var(--accent);
 }
 h1 {
   font-size: 48px;
   line-height: 1.1;
   letter-spacing: -0.03em;
   margin: 0 0 20px;
-  background: linear-gradient(135deg, #ffffff 30%, #b8b8ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
 }
+h1 .accent { color: var(--accent); }
 .subhead {
   font-size: 18px;
   color: var(--muted);
@@ -153,7 +140,7 @@ section {
   border-top: 1px solid var(--border);
 }
 .section-tag {
-  color: var(--accent2);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
@@ -181,12 +168,12 @@ h2 {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  background: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  color: #08080c;
+  color: #16130a;
   margin-bottom: 16px;
   font-size: 14px;
 }
@@ -218,8 +205,8 @@ h2 {
   height: 22px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: rgba(56,189,248,0.15);
-  color: var(--accent2);
+  background: var(--accent-soft);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -233,8 +220,9 @@ h2 {
   line-height: 1.5;
 }
 .pricing-card {
-  background: linear-gradient(160deg, rgba(124,92,255,0.12), rgba(56,189,248,0.05));
+  background: var(--bg-alt);
   border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
   border-radius: 20px;
   padding: 40px;
   text-align: center;
@@ -267,16 +255,15 @@ footer {
 </head>
 <body>
 <div class="bg-grid"></div>
-<div class="glow"></div>
 <div class="wrap">
 <nav>
-<div class="logo"><div class="logo-mark"></div>Shopmind</div>
+<div class="logo"><span class="logo-mark"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.25" y="1.25" width="25.5" height="25.5" rx="8" stroke="#c8a052" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="#c8a052"/><circle cx="20.5" cy="7.5" r="2" fill="#c8a052" opacity="0.55"/></svg></span>Shopmind</div>
 <a class="pill-btn" href="mailto:slwaffmar@gmail.com?subject=Early%20Access">Get Early Access</a>
 </nav>
 
 <header class="hero">
 <div class="badge"><span class="dot"></span>Now accepting founding merchants</div>
-<h1>The product quiz category got complicated.<br>We made it disappear.</h1>
+<h1>The product quiz category got complicated.<br>We made it <span class="accent">disappear</span>.</h1>
 <p class="subhead">Paste your store URL. Your AI shopping concierge sets itself up from your catalog in under 60 seconds. No quiz to build, no questions to configure, ever.</p>
 <div class="cta-row">
 <a class="pill-btn" href="mailto:slwaffmar@gmail.com?subject=Early%20Access">Get Early Access</a>
